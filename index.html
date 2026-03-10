@@ -1,0 +1,2665 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karo Pitch — Pitch Your Startup to India's Top Investors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Barlow:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /*─────────────────────────────────────────
+  TOKENS
+─────────────────────────────────────────*/
+      :root {
+        --white: #ffffff;
+        --surface: #f7f8fa;
+        --surface2: #eef0f4;
+        --border: #e2e5eb;
+        --ink: #0d0f14;
+        --ink2: #3a3f4d;
+        --ink3: #7c8394;
+        --blue: #1a56ff;
+        --blue-mid: #3b6fff;
+        --blue-lt: #e8eeff;
+        --indigo: #0f2ea8;
+        --accent: #ff4d1c;
+        --accent-lt: #fff0ec;
+        --green: #0ab66e;
+        --gold: #f5a623;
+        --r: 14px;
+        --r-lg: 22px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        font-family: "Barlow", sans-serif;
+        background: var(--white);
+        color: var(--ink);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /*─────────────────────────────────────────
+  UTILITY
+─────────────────────────────────────────*/
+      .container {
+        width: min(1200px, 92vw);
+        margin: 0 auto;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.28rem 0.75rem;
+        border-radius: 100px;
+      }
+      .tag-blue {
+        background: var(--blue-lt);
+        color: var(--blue);
+      }
+      .tag-accent {
+        background: var(--accent-lt);
+        color: var(--accent);
+      }
+      .tag-green {
+        background: #e6faf2;
+        color: #07924f;
+      }
+      .tag-gold {
+        background: #fff8e8;
+        color: #b87208;
+      }
+
+      .chip {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+        animation: blink 1.4s ease-in-out infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.25;
+        }
+      }
+
+      /*─────────────────────────────────────────
+  SCROLL REVEAL
+─────────────────────────────────────────*/
+      .sr {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.65s ease,
+          transform 0.65s ease;
+      }
+      .sr.up {
+        transform: translateY(28px);
+      }
+      .sr.left {
+        transform: translateX(-28px);
+      }
+      .sr.right {
+        transform: translateX(28px);
+      }
+      .sr.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /*─────────────────────────────────────────
+  NAV
+─────────────────────────────────────────*/
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        height: 66px;
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        width: min(1200px, 92vw);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        font-family: "Outfit", sans-serif;
+        font-weight: 900;
+        font-size: 1.3rem;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .logo-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .logo-mark svg {
+        width: 16px;
+        height: 16px;
+        fill: #fff;
+      }
+      .logo span {
+        color: var(--blue);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-family: "Outfit", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--ink2);
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--blue);
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+      }
+
+      .btn {
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 0.85rem;
+        padding: 0.55rem 1.25rem;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink2);
+        border: 1.5px solid var(--border);
+      }
+      .btn-ghost:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      .btn-solid {
+        background: var(--blue);
+        color: #fff;
+        box-shadow: 0 4px 16px rgba(26, 86, 255, 0.25);
+      }
+      .btn-solid:hover {
+        background: var(--indigo);
+        box-shadow: 0 6px 24px rgba(26, 86, 255, 0.35);
+        transform: translateY(-1px);
+      }
+      .btn-accent {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 4px 16px rgba(255, 77, 28, 0.25);
+      }
+      .btn-accent:hover {
+        box-shadow: 0 6px 24px rgba(255, 77, 28, 0.35);
+        transform: translateY(-1px);
+        filter: brightness(1.05);
+      }
+      .btn-lg {
+        padding: 0.8rem 2rem;
+        font-size: 0.95rem;
+        border-radius: 10px;
+      }
+      .btn-xl {
+        padding: 0.95rem 2.4rem;
+        font-size: 1rem;
+        border-radius: 12px;
+      }
+
+      /*─────────────────────────────────────────
+  HERO
+─────────────────────────────────────────*/
+      .hero {
+        padding-top: 66px;
+        min-height: 100vh;
+        display: grid;
+        position: relative;
+        overflow: hidden;
+        background: var(--white);
+      }
+
+      /* Subtle grid lines */
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(26, 86, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(26, 86, 255, 0.04) 1px, transparent 1px);
+        background-size: 60px 60px;
+        pointer-events: none;
+      }
+
+      /* Blue glow orb */
+      .hero-orb {
+        position: absolute;
+        width: 700px;
+        height: 700px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(26, 86, 255, 0.1) 0%,
+          transparent 65%
+        );
+        top: -150px;
+        right: -150px;
+        pointer-events: none;
+      }
+      .hero-orb2 {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 77, 28, 0.07) 0%,
+          transparent 65%
+        );
+        bottom: 0;
+        left: 10%;
+        pointer-events: none;
+      }
+
+      .hero-inner {
+        width: min(1200px, 92vw);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 3rem;
+        padding: 5rem 0 4rem;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Left */
+      .hero-kicker {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 1.4rem;
+        animation: fadeUp 0.5s ease both;
+      }
+      .hero-kicker-text {
+        font-family: "Outfit", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink3);
+      }
+
+      h1.hero-h1 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 900;
+        font-size: clamp(2.6rem, 4.2vw, 3.8rem);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        animation: fadeUp 0.55s 0.05s ease both;
+      }
+      h1.hero-h1 .highlight {
+        color: var(--blue);
+        position: relative;
+        display: inline-block;
+      }
+      h1.hero-h1 .highlight::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--blue);
+        border-radius: 2px;
+        opacity: 0.3;
+      }
+      h1.hero-h1 .accent-word {
+        color: var(--accent);
+      }
+
+      .hero-sub {
+        margin-top: 1.3rem;
+        font-size: 1.08rem;
+        font-weight: 300;
+        line-height: 1.7;
+        color: var(--ink2);
+        max-width: 480px;
+        animation: fadeUp 0.55s 0.1s ease both;
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+        animation: fadeUp 0.55s 0.15s ease both;
+      }
+
+      .hero-trust {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 2rem;
+        animation: fadeUp 0.55s 0.2s ease both;
+      }
+      .trust-avatars {
+        display: flex;
+      }
+      .trust-av {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 2.5px solid var(--white);
+        margin-left: -8px;
+        overflow: hidden;
+        background: var(--surface2);
+      }
+      .trust-av:first-child {
+        margin-left: 0;
+      }
+      .trust-av img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .trust-text {
+        font-size: 0.8rem;
+        color: var(--ink3);
+      }
+      .trust-text strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* Right – image collage */
+      .hero-visuals {
+        position: relative;
+        height: 520px;
+        animation: fadeUp 0.65s 0.2s ease both;
+      }
+
+      .hero-img-main {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 88%;
+        height: 370px;
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+      }
+      .hero-img-main img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hero-img-main::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(26, 86, 255, 0.08),
+          transparent 60%
+        );
+        border-radius: var(--r-lg);
+      }
+
+      .hero-img-sub {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 54%;
+        height: 220px;
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+        border: 4px solid var(--white);
+      }
+      .hero-img-sub img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Floating stat card */
+      .hero-float-card {
+        position: absolute;
+        top: 30px;
+        left: -20px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 0.9rem 1.2rem;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: floatY 5s ease-in-out infinite;
+        z-index: 3;
+      }
+      .hero-float-card2 {
+        position: absolute;
+        bottom: 60px;
+        right: -10px;
+        background: var(--blue);
+        border-radius: 14px;
+        padding: 0.9rem 1.2rem;
+        box-shadow: 0 12px 40px rgba(26, 86, 255, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: floatY 6s 1s ease-in-out infinite;
+        z-index: 3;
+        color: #fff;
+      }
+      .fcard-icon {
+        font-size: 1.5rem;
+      }
+      .fcard-label {
+        font-size: 0.72rem;
+        font-weight: 500;
+        opacity: 0.65;
+      }
+      .fcard-val {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 1.05rem;
+        line-height: 1.1;
+      }
+      .fcard-val-white {
+        color: #fff;
+      }
+      .fcard-label-white {
+        color: rgba(255, 255, 255, 0.65);
+      }
+
+      @keyframes floatY {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* Hero stats bar */
+      .hero-stats-bar {
+        background: var(--ink);
+        padding: 2rem 0;
+      }
+      .stats-row {
+        width: min(1200px, 92vw);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+      .stat-item {
+        text-align: center;
+      }
+      .stat-num {
+        font-family: "Outfit", sans-serif;
+        font-weight: 900;
+        font-size: 2rem;
+        color: #fff;
+        line-height: 1;
+      }
+      .stat-num span {
+        color: var(--blue-mid);
+      }
+      .stat-lbl {
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.45);
+        margin-top: 4px;
+        letter-spacing: 0.04em;
+      }
+      .stat-divider {
+        width: 1px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /*─────────────────────────────────────────
+  MARQUEE
+─────────────────────────────────────────*/
+      .marquee-wrap {
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 0.75rem 0;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .marquee-track {
+        display: flex;
+        gap: 3rem;
+        animation: marquee 22s linear infinite;
+        white-space: nowrap;
+        width: max-content;
+      }
+      .marquee-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink3);
+      }
+      .m-dot {
+        color: var(--blue);
+        font-size: 0.5rem;
+      }
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /*─────────────────────────────────────────
+  SECTION COMMON
+─────────────────────────────────────────*/
+      .section {
+        padding: 6rem 0;
+      }
+      .section-alt {
+        background: var(--surface);
+      }
+      .section-dark {
+        background: var(--ink);
+      }
+
+      .eyebrow {
+        font-family: "Outfit", sans-serif;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin-bottom: 0.7rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 20px;
+        height: 2px;
+        background: var(--blue);
+        border-radius: 2px;
+        display: inline-block;
+      }
+      .eyebrow-white {
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .eyebrow-white::before {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      h2.sec-title {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.8rem, 3vw, 2.65rem);
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+      }
+      h2.sec-title .blue {
+        color: var(--blue);
+      }
+      h2.sec-title-white {
+        color: #fff;
+      }
+      .sec-body {
+        margin-top: 0.9rem;
+        font-size: 1rem;
+        font-weight: 300;
+        line-height: 1.7;
+        color: var(--ink2);
+        max-width: 520px;
+      }
+      .sec-body-white {
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      /*─────────────────────────────────────────
+  ABOUT
+─────────────────────────────────────────*/
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+        margin-top: 3.5rem;
+      }
+      .about-img-wrap {
+        position: relative;
+        border-radius: var(--r-lg);
+        overflow: visible;
+      }
+      .about-img-main {
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        height: 420px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+      }
+      .about-img-main img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .about-badge {
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 14px;
+        padding: 1.1rem 1.4rem;
+        box-shadow: 0 12px 40px rgba(26, 86, 255, 0.35);
+        border: 3px solid var(--white);
+        min-width: 160px;
+        z-index: 2;
+      }
+      .ab-num {
+        font-family: "Outfit", sans-serif;
+        font-weight: 900;
+        font-size: 1.8rem;
+        line-height: 1;
+      }
+      .ab-lbl {
+        font-size: 0.75rem;
+        opacity: 0.7;
+        margin-top: 3px;
+      }
+
+      .about-corner {
+        position: absolute;
+        top: -16px;
+        left: -16px;
+        width: 70px;
+        height: 70px;
+        background: var(--accent-lt);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        box-shadow: 0 8px 24px rgba(255, 77, 28, 0.15);
+        border: 3px solid var(--white);
+        z-index: 2;
+      }
+
+      .about-features {
+        margin-top: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+      }
+      .af {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+      .af-icon {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        background: var(--blue-lt);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+      }
+      .af-body strong {
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 0.93rem;
+        display: block;
+        margin-bottom: 2px;
+      }
+      .af-body p {
+        font-size: 0.83rem;
+        color: var(--ink3);
+        line-height: 1.55;
+      }
+
+      /*─────────────────────────────────────────
+  HOW IT WORKS
+─────────────────────────────────────────*/
+      .how-header {
+        text-align: center;
+        margin-bottom: 3.5rem;
+      }
+      .how-header .eyebrow {
+        justify-content: center;
+      }
+      .how-header .eyebrow::before {
+        display: none;
+      }
+      .how-header .sec-title {
+        margin: 0 auto;
+      }
+      .how-header .sec-body {
+        margin: 0.9rem auto 0;
+      }
+
+      .steps-wrap {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        position: relative;
+      }
+      /* connector line */
+      .steps-wrap::before {
+        content: "";
+        position: absolute;
+        top: 44px;
+        left: calc(12.5% + 22px);
+        right: calc(12.5% + 22px);
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--blue-lt),
+          var(--blue),
+          var(--blue-lt)
+        );
+        border-radius: 2px;
+        z-index: 0;
+      }
+
+      .step-card {
+        background: var(--white);
+        border: 1.5px solid var(--border);
+        border-radius: var(--r-lg);
+        padding: 2rem 1.5rem;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+        transition: all 0.3s;
+        cursor: default;
+      }
+      .step-card:hover {
+        border-color: var(--blue);
+        box-shadow: 0 12px 40px rgba(26, 86, 255, 0.1);
+        transform: translateY(-6px);
+      }
+      .step-num {
+        width: 46px;
+        height: 46px;
+        background: var(--blue);
+        color: #fff;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 1rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.2rem;
+        box-shadow: 0 4px 16px rgba(26, 86, 255, 0.3);
+        transition: all 0.3s;
+      }
+      .step-card:hover .step-num {
+        background: var(--accent);
+        box-shadow: 0 4px 16px rgba(255, 77, 28, 0.3);
+      }
+      .step-emoji {
+        font-size: 1.7rem;
+        margin-bottom: 0.8rem;
+      }
+      .step-card h3 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+      }
+      .step-card p {
+        font-size: 0.82rem;
+        color: var(--ink3);
+        line-height: 1.55;
+      }
+
+      /*─────────────────────────────────────────
+  WHO CAN APPLY
+─────────────────────────────────────────*/
+      .who-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.2rem;
+        margin-top: 3rem;
+      }
+      .who-card {
+        background: var(--white);
+        border: 1.5px solid var(--border);
+        border-radius: var(--r);
+        padding: 1.4rem 1.3rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: all 0.25s;
+        cursor: default;
+      }
+      .who-card:hover {
+        border-color: var(--blue);
+        background: var(--blue-lt);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 28px rgba(26, 86, 255, 0.1);
+      }
+      .who-icon {
+        width: 46px;
+        height: 46px;
+        flex-shrink: 0;
+        background: var(--surface);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        transition: background 0.25s;
+      }
+      .who-card:hover .who-icon {
+        background: var(--white);
+      }
+      .who-text h3 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 2px;
+      }
+      .who-text p {
+        font-size: 0.77rem;
+        color: var(--ink3);
+      }
+
+      /*─────────────────────────────────────────
+  INVESTORS  (dark section with image)
+─────────────────────────────────────────*/
+      .investors-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+      }
+      .investors-inner .eyebrow {
+        color: var(--gold);
+      }
+      .investors-inner .eyebrow::before {
+        background: var(--gold);
+      }
+
+      .inv-img-wrap {
+        position: relative;
+        border-radius: var(--r-lg);
+        overflow: visible;
+      }
+      .inv-img-main {
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        height: 440px;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+      }
+      .inv-img-main img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.85;
+      }
+      .inv-img-main::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(13, 15, 20, 0.7) 0%,
+          transparent 55%
+        );
+        border-radius: var(--r-lg);
+      }
+
+      .inv-overlay-card {
+        position: absolute;
+        bottom: -18px;
+        left: -18px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 14px;
+        padding: 1rem 1.3rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 2;
+      }
+      .ioc-avatars {
+        display: flex;
+      }
+      .ioc-av {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        margin-left: -6px;
+        overflow: hidden;
+        background: var(--ink2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.65rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      .ioc-av:first-child {
+        margin-left: 0;
+      }
+      .ioc-text {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.65);
+      }
+      .ioc-text strong {
+        color: #fff;
+        display: block;
+        font-weight: 600;
+      }
+
+      .inv-right .sec-title {
+        color: #fff;
+      }
+      .inv-right .sec-body {
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .inv-perks {
+        margin-top: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+      }
+      .perk {
+        display: flex;
+        gap: 0.9rem;
+        align-items: flex-start;
+      }
+      .perk-ico {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .perk strong {
+        font-family: "Outfit", sans-serif;
+        font-weight: 600;
+        font-size: 0.88rem;
+        color: #fff;
+        display: block;
+        margin-bottom: 2px;
+      }
+      .perk span {
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.45);
+      }
+
+      .inv-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.9rem;
+        margin-top: 2rem;
+      }
+      .inv-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 1.2rem 1rem;
+        text-align: center;
+        transition: all 0.3s;
+      }
+      .inv-card:hover {
+        background: rgba(26, 86, 255, 0.2);
+        border-color: rgba(26, 86, 255, 0.5);
+        transform: translateY(-3px);
+      }
+      .inv-av {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        margin: 0 auto 0.7rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 0.9rem;
+        color: #fff;
+      }
+      .inv-name {
+        font-family: "Outfit", sans-serif;
+        font-weight: 600;
+        font-size: 0.82rem;
+        color: #fff;
+        margin-bottom: 2px;
+      }
+      .inv-role {
+        font-size: 0.7rem;
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      /*─────────────────────────────────────────
+  STARTUPS
+─────────────────────────────────────────*/
+      .startups-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+      .s-card {
+        background: var(--white);
+        border: 1.5px solid var(--border);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        transition: all 0.3s;
+        cursor: default;
+      }
+      .s-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        border-color: rgba(26, 86, 255, 0.25);
+      }
+      .s-card-img {
+        height: 160px;
+        overflow: hidden;
+        position: relative;
+      }
+      .s-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .s-card:hover .s-card-img img {
+        transform: scale(1.05);
+      }
+      .s-card-img-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          transparent 50%,
+          rgba(13, 15, 20, 0.4)
+        );
+      }
+      .s-card-body {
+        padding: 1.3rem;
+      }
+      .s-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.7rem;
+      }
+      .s-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 0.85rem;
+        color: #fff;
+      }
+      .s-name {
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 0.3rem;
+      }
+      .s-tagline {
+        font-size: 0.8rem;
+        color: var(--ink3);
+        line-height: 1.5;
+        margin-bottom: 1rem;
+      }
+      .s-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--border);
+      }
+      .s-city {
+        font-size: 0.74rem;
+        color: var(--ink3);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .s-ask-lbl {
+        font-size: 0.68rem;
+        color: var(--ink3);
+        text-align: right;
+      }
+      .s-ask-val {
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 0.88rem;
+        color: var(--green);
+        text-align: right;
+      }
+      .s-founder-av {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        overflow: hidden;
+        border: 2.5px solid var(--border);
+      }
+      .s-founder-av img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .s-founder-name {
+        font-size: 0.72rem;
+        color: var(--ink3);
+        margin-top: 1px;
+      }
+
+      /*─────────────────────────────────────────
+  KAROSTARTUP
+─────────────────────────────────────────*/
+      .ks-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+        margin-top: 3rem;
+      }
+      .ks-img-collage {
+        position: relative;
+        height: 400px;
+      }
+      .ks-img-a {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 70%;
+        height: 300px;
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        box-shadow: 0 16px 50px rgba(0, 0, 0, 0.13);
+      }
+      .ks-img-a img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .ks-img-b {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 52%;
+        height: 220px;
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        box-shadow: 0 16px 50px rgba(0, 0, 0, 0.13);
+        border: 4px solid var(--white);
+      }
+      .ks-img-b img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .ks-nums {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .ks-num-card {
+        border: 1.5px solid var(--border);
+        border-radius: var(--r);
+        padding: 1.2rem;
+      }
+      .ks-num-card.accent {
+        background: var(--blue);
+        border-color: var(--blue);
+      }
+      .ks-num {
+        font-family: "Outfit", sans-serif;
+        font-weight: 900;
+        font-size: 1.8rem;
+        line-height: 1;
+        color: var(--ink);
+      }
+      .ks-num-card.accent .ks-num {
+        color: #fff;
+      }
+      .ks-num-lbl {
+        font-size: 0.75rem;
+        color: var(--ink3);
+        margin-top: 3px;
+      }
+      .ks-num-card.accent .ks-num-lbl {
+        color: rgba(255, 255, 255, 0.65);
+      }
+
+      .ks-socials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.5rem;
+      }
+      .ks-social {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0.4rem 0.9rem;
+        border-radius: 7px;
+        border: 1.5px solid var(--border);
+        color: var(--ink2);
+        transition: all 0.2s;
+      }
+      .ks-social:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+        background: var(--blue-lt);
+      }
+
+      /*─────────────────────────────────────────
+  TESTIMONIAL STRIP
+─────────────────────────────────────────*/
+      .testi-strip {
+        background: var(--blue);
+        padding: 3.5rem 0;
+        overflow: hidden;
+        position: relative;
+      }
+      .testi-strip::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+      .testi-inner {
+        width: min(900px, 92vw);
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+      .testi-quote {
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+        color: #fff;
+        line-height: 1.45;
+        letter-spacing: -0.01em;
+      }
+      .testi-quote .q-mark {
+        font-size: 3rem;
+        line-height: 0;
+        vertical-align: -0.35em;
+        color: rgba(255, 255, 255, 0.25);
+        margin-right: 4px;
+      }
+      .testi-author {
+        margin-top: 1.2rem;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .testi-author strong {
+        color: #fff;
+        font-weight: 600;
+      }
+
+      /*─────────────────────────────────────────
+  CTA
+─────────────────────────────────────────*/
+      .cta-section {
+        background: var(--ink);
+        padding: 7rem 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 30% 50%,
+            rgba(26, 86, 255, 0.18),
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 70% 60%,
+            rgba(255, 77, 28, 0.1),
+            transparent 50%
+          );
+        pointer-events: none;
+      }
+      /* grid lines */
+      .cta-section::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+          );
+        background-size: 60px 60px;
+        pointer-events: none;
+      }
+      .cta-inner {
+        position: relative;
+        z-index: 2;
+      }
+      .cta-eyebrow {
+        color: var(--gold);
+      }
+      .cta-eyebrow::before {
+        background: var(--gold);
+      }
+      .cta-title {
+        font-family: "Outfit", sans-serif;
+        font-weight: 900;
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        color: #fff;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        max-width: 680px;
+        margin: 0 auto;
+      }
+      .cta-sub {
+        font-size: 1rem;
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.5);
+        max-width: 500px;
+        margin: 0.9rem auto 0;
+        line-height: 1.7;
+      }
+      .cta-btns {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 2.5rem;
+      }
+      .cta-contact {
+        margin-top: 1.8rem;
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.3);
+      }
+      .cta-contact a {
+        color: rgba(255, 255, 255, 0.5);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /*─────────────────────────────────────────
+  FOOTER
+─────────────────────────────────────────*/
+      footer {
+        background: #070809;
+        padding: 2.5rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .footer-inner {
+        width: min(1200px, 92vw);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .footer-copy {
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.25);
+      }
+      .footer-links {
+        display: flex;
+        gap: 1.5rem;
+      }
+      .footer-links a {
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.35);
+        transition: color 0.2s;
+      }
+      .footer-links a:hover {
+        color: var(--blue);
+      }
+      .logo-white span {
+        color: var(--blue-mid);
+      }
+
+      /*─────────────────────────────────────────
+  RESPONSIVE
+─────────────────────────────────────────*/
+      @media (max-width: 960px) {
+        .hero-inner,
+        .about-grid,
+        .investors-inner,
+        .ks-grid {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        .hero-visuals,
+        .about-img-wrap,
+        .ks-img-collage {
+          display: none;
+        }
+        .steps-wrap {
+          grid-template-columns: 1fr 1fr;
+        }
+        .steps-wrap::before {
+          display: none;
+        }
+        .who-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .startups-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .inv-img-wrap {
+          display: none;
+        }
+        .inv-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+      @media (max-width: 600px) {
+        .steps-wrap,
+        .startups-grid,
+        .inv-grid {
+          grid-template-columns: 1fr;
+        }
+        .who-grid {
+          grid-template-columns: 1fr;
+        }
+        .stats-row .stat-divider {
+          display: none;
+        }
+        .ks-nums {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ═══ NAV ═══ -->
+    <nav>
+      <div class="nav-inner">
+        <a href="#" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </div>
+          Karo<span>Pitch</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#how">Process</a></li>
+          <li><a href="#startups">Startups</a></li>
+          <li><a href="#investors">Investors</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="#startups" class="btn btn-ghost">Explore</a>
+          <a href="#cta" class="btn btn-solid">Apply to Pitch →</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+      <div class="hero-orb"></div>
+      <div class="hero-orb2"></div>
+      <div class="hero-inner">
+        <!-- Left -->
+        <div>
+          <div class="hero-kicker">
+            <span class="tag tag-blue"
+              ><span class="chip" style="background: var(--blue)"></span>
+              Applications Open</span
+            >
+            <span class="hero-kicker-text">Season 1 · 2025</span>
+          </div>
+
+          <h1 class="hero-h1">
+            Pitch Your Startup<br />
+            to <span class="highlight">India's</span> Top<br />
+            <span class="accent-word">Investors.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Karo Pitch is a structured platform where founders from every corner
+            of India — Tier 1, Tier 2, and Bharat — get a real shot at
+            connecting with investors, funding, and visibility.
+          </p>
+
+          <div class="hero-btns">
+            <a href="#cta" class="btn btn-accent btn-lg">Apply to Pitch →</a>
+            <a href="#how" class="btn btn-ghost btn-lg">How It Works</a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-avatars">
+              <div class="trust-av">
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&q=80&auto=format&fit=crop&crop=face"
+                  alt="founder"
+                />
+              </div>
+              <div class="trust-av">
+                <img
+                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&q=80&auto=format&fit=crop&crop=face"
+                  alt="founder"
+                />
+              </div>
+              <div class="trust-av">
+                <img
+                  src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=60&h=60&q=80&auto=format&fit=crop&crop=face"
+                  alt="founder"
+                />
+              </div>
+              <div class="trust-av">
+                <img
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=60&h=60&q=80&auto=format&fit=crop&crop=face"
+                  alt="founder"
+                />
+              </div>
+              <div class="trust-av">
+                <img
+                  src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=60&h=60&q=80&auto=format&fit=crop&crop=face"
+                  alt="founder"
+                />
+              </div>
+            </div>
+            <p class="trust-text">
+              <strong>500+ founders</strong> have already applied this season
+            </p>
+          </div>
+        </div>
+
+        <!-- Right – image collage -->
+        <div class="hero-visuals">
+          <div class="hero-img-main">
+            <img
+              src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80&auto=format&fit=crop"
+              alt="Startup pitch presentation"
+            />
+          </div>
+          <div class="hero-img-sub">
+            <img
+              src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&q=80&auto=format&fit=crop"
+              alt="Startup team"
+            />
+          </div>
+          <div class="hero-float-card">
+            <div class="fcard-icon">🏆</div>
+            <div>
+              <div class="fcard-label">Top Startup</div>
+              <div class="fcard-val">Bharat Track</div>
+            </div>
+          </div>
+          <div class="hero-float-card2">
+            <div class="fcard-icon">📈</div>
+            <div>
+              <div class="fcard-label fcard-label-white">Funding Closed</div>
+              <div class="fcard-val fcard-val-white">₹75 Lakhs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ STATS BAR ═══ -->
+    <div class="hero-stats-bar">
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num">500<span>+</span></div>
+          <div class="stat-lbl">Startups Applied</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num">₹20<span>Cr+</span></div>
+          <div class="stat-lbl">Funding Unlocked</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num">50<span>+</span></div>
+          <div class="stat-lbl">Active Investors</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num">28<span>+</span></div>
+          <div class="stat-lbl">States Represented</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num">5<span>yrs</span></div>
+          <div class="stat-lbl">KaroStartup Legacy</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ MARQUEE ═══ -->
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span class="marquee-item"
+          ><span class="m-dot">●</span> D2C Brands</span
+        >
+        <span class="marquee-item"
+          ><span class="m-dot">●</span> SaaS Startups</span
+        >
+        <span class="marquee-item"><span class="m-dot">●</span> MSMEs</span>
+        <span class="marquee-item"
+          ><span class="m-dot">●</span> Consumer Startups</span
+        >
+        <span class="marquee-item"
+          ><span class="m-dot">●</span> Manufacturing</span
+        >
+        <span class="marquee-item"
+          ><span class="m-dot">●</span> Bharat-Focused</span
+        >
+        <span class="marquee-item"
+          ><span class="m-dot">●</span> Tech Startups</span
+        >
+        <span class="marquee-item"><span class="m-dot">●</span> Agritech</span>
+        <span class="marquee-item"><span class="m-dot">●</span> Fintech</span>
+        <span class="marquee-item"><span class="m-dot">●</span> EdTech</span>
+        <span class="marquee-item"
+          ><span class="m-dot">●</span> D2C Brands</span
+        >
+        <span class="marquee-item"
+          ><span class="m-dot">●</span> SaaS Startups</span
+        >
+        <span class="marquee-item"><span class="m-dot">●</span> MSMEs</span>
+        <span class="marquee-item"
+          ><span class="m-dot">●</span> Consumer Startups</span
+        >
+        <span class="marquee-item"
+          ><span class="m-dot">●</span> Manufacturing</span
+        >
+        <span class="marquee-item"
+          ><span class="m-dot">●</span> Bharat-Focused</span
+        >
+        <span class="marquee-item"
+          ><span class="m-dot">●</span> Tech Startups</span
+        >
+        <span class="marquee-item"><span class="m-dot">●</span> Agritech</span>
+        <span class="marquee-item"><span class="m-dot">●</span> Fintech</span>
+        <span class="marquee-item"><span class="m-dot">●</span> EdTech</span>
+      </div>
+    </div>
+
+    <!-- ═══ ABOUT ═══ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid sr">
+          <!-- Image side -->
+          <div class="about-img-wrap sr left">
+            <div class="about-corner">🎯</div>
+            <div class="about-img-main">
+              <img
+                src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&q=80&auto=format&fit=crop"
+                alt="Startup founder presenting"
+              />
+            </div>
+            <div class="about-badge">
+              <div class="ab-num">1 Lakh+</div>
+              <div class="ab-lbl">Founder Community</div>
+            </div>
+          </div>
+
+          <!-- Text side -->
+          <div class="sr right">
+            <div class="eyebrow">About Karo Pitch</div>
+            <h2 class="sec-title">
+              Bridging Founders &amp; <span class="blue">Capital</span> Across
+              Bharat.
+            </h2>
+            <p class="sec-body">
+              Thousands of brilliant founders are building real businesses
+              across India's Tier-2 and Tier-3 cities — but most never get in
+              front of the right investor. Karo Pitch was built to change that.
+            </p>
+            <p class="sec-body" style="margin-top: 0.6rem">
+              We've created a structured, curated pitch platform — like a
+              closed-room investor event, but open to every founder in India.
+            </p>
+            <div class="about-features">
+              <div class="af">
+                <div class="af-icon">🎤</div>
+                <div class="af-body">
+                  <strong>Live Pitch Events</strong>
+                  <p>
+                    Selected startups present live to a curated panel of active
+                    investors — structured, focused, and impactful.
+                  </p>
+                </div>
+              </div>
+              <div class="af">
+                <div class="af-icon">🗺️</div>
+                <div class="af-body">
+                  <strong>Bharat-First Discovery</strong>
+                  <p>
+                    Geography is no longer a barrier. We bring founders from
+                    every Indian state to the same pitch room.
+                  </p>
+                </div>
+              </div>
+              <div class="af">
+                <div class="af-icon">🤝</div>
+                <div class="af-body">
+                  <strong>Mentorship & Network</strong>
+                  <p>
+                    Beyond funding — access KaroStartup's vast founder
+                    community, mentors, and growth resources.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ HOW IT WORKS ═══ -->
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="how-header sr">
+          <div class="eyebrow" style="justify-content: center">The Process</div>
+          <h2 class="sec-title" style="text-align: center; margin: 0 auto">
+            From Application to <span class="blue">Funding</span> in 4 Steps.
+          </h2>
+          <p class="sec-body" style="text-align: center; margin: 0.9rem auto 0">
+            A transparent, structured process designed to give every founder an
+            equal shot at raising capital.
+          </p>
+        </div>
+        <div class="steps-wrap">
+          <div class="step-card sr" style="transition-delay: 0.05s">
+            <div class="step-num">01</div>
+            <div class="step-emoji">📋</div>
+            <h3>Apply with Your Pitch Deck</h3>
+            <p>
+              Submit your application with a short deck and basic business
+              details. Takes under 15 minutes.
+            </p>
+          </div>
+          <div class="step-card sr" style="transition-delay: 0.1s">
+            <div class="step-num">02</div>
+            <div class="step-emoji">🔍</div>
+            <h3>Get Shortlisted</h3>
+            <p>
+              Our team reviews every submission and shortlists startups based on
+              model, traction, and potential.
+            </p>
+          </div>
+          <div class="step-card sr" style="transition-delay: 0.15s">
+            <div class="step-num">03</div>
+            <div class="step-emoji">🎤</div>
+            <h3>Pitch Live to Investors</h3>
+            <p>
+              Present your startup in a focused session in front of a curated
+              investor panel.
+            </p>
+          </div>
+          <div class="step-card sr" style="transition-delay: 0.2s">
+            <div class="step-num">04</div>
+            <div class="step-emoji">🚀</div>
+            <h3>Raise Funding &amp; Scale</h3>
+            <p>
+              Connect with investors directly, close your round, and unlock the
+              resources to grow.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ WHO CAN APPLY ═══ -->
+    <section class="section" id="who">
+      <div class="container sr">
+        <div class="eyebrow">Eligibility</div>
+        <h2 class="sec-title">Who Can <span class="blue">Apply?</span></h2>
+        <p class="sec-body">
+          We welcome founders across all sectors — especially those building for
+          Bharat.
+        </p>
+        <div class="who-grid">
+          <div class="who-card sr">
+            <div class="who-icon">🛍️</div>
+            <div class="who-text">
+              <h3>D2C Brands</h3>
+              <p>
+                Consumer brands selling directly — fashion, food, beauty,
+                lifestyle.
+              </p>
+            </div>
+          </div>
+          <div class="who-card sr" style="transition-delay: 0.05s">
+            <div class="who-icon">👥</div>
+            <div class="who-text">
+              <h3>Consumer Startups</h3>
+              <p>
+                Products &amp; services targeting India's massive consumer
+                market.
+              </p>
+            </div>
+          </div>
+          <div class="who-card sr" style="transition-delay: 0.1s">
+            <div class="who-icon">🏭</div>
+            <div class="who-text">
+              <h3>MSMEs</h3>
+              <p>Micro, small and medium enterprises seeking growth capital.</p>
+            </div>
+          </div>
+          <div class="who-card sr" style="transition-delay: 0.15s">
+            <div class="who-icon">💻</div>
+            <div class="who-text">
+              <h3>SaaS Startups</h3>
+              <p>B2B or B2C software products with recurring revenue models.</p>
+            </div>
+          </div>
+          <div class="who-card sr" style="transition-delay: 0.2s">
+            <div class="who-icon">🔧</div>
+            <div class="who-text">
+              <h3>Manufacturing</h3>
+              <p>
+                Made-in-India businesses with real products and proven demand.
+              </p>
+            </div>
+          </div>
+          <div class="who-card sr" style="transition-delay: 0.25s">
+            <div class="who-icon">🌾</div>
+            <div class="who-text">
+              <h3>Bharat-Focused</h3>
+              <p>
+                Businesses solving real problems for India's non-metro
+                population.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ INVESTORS ═══ -->
+    <section class="section section-dark" id="investors">
+      <div class="container">
+        <div class="investors-inner sr">
+          <!-- Image -->
+          <div class="inv-img-wrap">
+            <div class="inv-img-main">
+              <img
+                src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=800&q=80&auto=format&fit=crop"
+                alt="Investors in boardroom"
+              />
+            </div>
+            <div class="inv-overlay-card">
+              <div class="ioc-avatars">
+                <div class="ioc-av" style="overflow: hidden; padding: 0">
+                  <img
+                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&q=80&auto=format&fit=crop&crop=face"
+                    style="width: 100%; height: 100%; object-fit: cover"
+                    alt="investor"
+                  />
+                </div>
+                <div class="ioc-av" style="overflow: hidden; padding: 0">
+                  <img
+                    src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&q=80&auto=format&fit=crop&crop=face"
+                    style="width: 100%; height: 100%; object-fit: cover"
+                    alt="investor"
+                  />
+                </div>
+                <div class="ioc-av" style="overflow: hidden; padding: 0">
+                  <img
+                    src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=40&h=40&q=80&auto=format&fit=crop&crop=face"
+                    style="width: 100%; height: 100%; object-fit: cover"
+                    alt="investor"
+                  />
+                </div>
+                <div
+                  class="ioc-av"
+                  style="
+                    background: #1a56ff;
+                    font-family: Outfit, sans-serif;
+                    font-weight: 800;
+                    font-size: 0.65rem;
+                    color: #fff;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                  "
+                >
+                  +44
+                </div>
+              </div>
+              <div class="ioc-text">
+                <strong>47 Investors Attending</strong>
+                Season 1 · March 2025
+              </div>
+            </div>
+          </div>
+
+          <!-- Text -->
+          <div class="inv-right">
+            <div class="eyebrow" style="color: var(--gold)">For Investors</div>
+            <h2 class="sec-title sec-title-white">
+              Meet Investors Looking for
+              <span style="color: var(--blue-mid)"
+                >India's Next Big Startup.</span
+              >
+            </h2>
+            <p class="sec-body sec-body-white">
+              Our curated investor network spans angels, family offices, micro
+              VCs, and sector-focused funds — all actively deploying into
+              early-stage Indian startups.
+            </p>
+            <div class="inv-perks">
+              <div class="perk">
+                <div class="perk-ico">🎯</div>
+                <div>
+                  <strong>Pre-Screened Deal Flow</strong
+                  ><span
+                    >Every startup is vetted by the KaroStartup team before
+                    reaching the pitch room.</span
+                  >
+                </div>
+              </div>
+              <div class="perk">
+                <div class="perk-ico">🌐</div>
+                <div>
+                  <strong>Access to Bharat's Best</strong
+                  ><span
+                    >Discover hidden gems from Tier-2 and Tier-3 cities before
+                    the rest of the market.</span
+                  >
+                </div>
+              </div>
+              <div class="perk">
+                <div class="perk-ico">⚡</div>
+                <div>
+                  <strong>Structured & Time-Efficient</strong
+                  ><span
+                    >A focused format that respects your time and maximises
+                    quality deal interactions.</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="inv-grid">
+              <div class="inv-card">
+                <div class="inv-av" style="overflow: hidden; padding: 0">
+                  <img
+                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&q=80&auto=format&fit=crop&crop=face"
+                    style="width: 100%; height: 100%; object-fit: cover"
+                    alt="Rahul Khanna"
+                  />
+                </div>
+                <div class="inv-name">Rahul Khanna</div>
+                <div class="inv-role">Angel · Delhi</div>
+              </div>
+              <div class="inv-card">
+                <div class="inv-av" style="overflow: hidden; padding: 0">
+                  <img
+                    src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&q=80&auto=format&fit=crop&crop=face"
+                    style="width: 100%; height: 100%; object-fit: cover"
+                    alt="Sneha Verma"
+                  />
+                </div>
+                <div class="inv-name">Sneha Verma</div>
+                <div class="inv-role">Seed VC · Mumbai</div>
+              </div>
+              <div class="inv-card">
+                <div class="inv-av" style="overflow: hidden; padding: 0">
+                  <img
+                    src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=80&h=80&q=80&auto=format&fit=crop&crop=face"
+                    style="width: 100%; height: 100%; object-fit: cover"
+                    alt="Arjun Mehta"
+                  />
+                </div>
+                <div class="inv-name">Arjun Mehta</div>
+                <div class="inv-role">Family Office</div>
+              </div>
+              <div class="inv-card">
+                <div class="inv-av" style="overflow: hidden; padding: 0">
+                  <img
+                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=80&h=80&q=80&auto=format&fit=crop&crop=face"
+                    style="width: 100%; height: 100%; object-fit: cover"
+                    alt="Priya Singh"
+                  />
+                </div>
+                <div class="inv-name">Priya Singh</div>
+                <div class="inv-role">Micro VC · BLR</div>
+              </div>
+              <div class="inv-card">
+                <div class="inv-av" style="overflow: hidden; padding: 0">
+                  <img
+                    src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=80&h=80&q=80&auto=format&fit=crop&crop=face"
+                    style="width: 100%; height: 100%; object-fit: cover"
+                    alt="Kunal Gupta"
+                  />
+                </div>
+                <div class="inv-name">Kunal Gupta</div>
+                <div class="inv-role">Sector Fund</div>
+              </div>
+              <div
+                class="inv-card"
+                style="
+                  background: rgba(26, 86, 255, 0.2);
+                  border-color: rgba(26, 86, 255, 0.4);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  text-align: center;
+                "
+              >
+                <div>
+                  <div
+                    style="
+                      font-family: &quot;Outfit&quot;, sans-serif;
+                      font-weight: 800;
+                      font-size: 1.3rem;
+                      color: #fff;
+                    "
+                  >
+                    +42
+                  </div>
+                  <div
+                    style="font-size: 0.7rem; color: rgba(255, 255, 255, 0.4)"
+                  >
+                    More joining
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TESTIMONIAL STRIP ═══ -->
+    <div class="testi-strip sr">
+      <div class="testi-inner">
+        <p class="testi-quote">
+          <span class="q-mark">"</span>Karo Pitch gave us access we never
+          thought was possible from Indore. Within 3 weeks of our pitch, we had
+          two term sheets on the table.
+        </p>
+        <p class="testi-author">
+          <strong>Ankit Sharma</strong> — Founder, GigXpress · Indore, Madhya
+          Pradesh
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══ FEATURED STARTUPS ═══ -->
+    <section class="section section-alt" id="startups">
+      <div class="container sr">
+        <div class="eyebrow">Featured Startups</div>
+        <h2 class="sec-title">
+          Startups That <span class="blue">Pitched</span> on Karo Pitch.
+        </h2>
+        <p class="sec-body">
+          From Ayurvedic skincare in Rajasthan to agri-tech in Bihar — real
+          founders, real businesses.
+        </p>
+
+        <div class="startups-grid">
+          <!-- Card 1: RootCraft -->
+          <div class="s-card sr" style="transition-delay: 0s">
+            <div class="s-card-img">
+              <img
+                src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700&q=80&auto=format&fit=crop"
+                alt="Skincare D2C startup"
+              />
+              <div class="s-card-img-overlay"></div>
+              <span
+                class="tag tag-accent"
+                style="position: absolute; top: 12px; right: 12px; z-index: 2"
+                >D2C</span
+              >
+            </div>
+            <div class="s-card-body">
+              <div class="s-card-top">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <div class="s-founder-av">
+                    <img
+                      src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=56&h=56&q=80&auto=format&fit=crop&crop=face"
+                      alt="founder"
+                    />
+                  </div>
+                  <div>
+                    <div class="s-name">RootCraft India</div>
+                    <div class="s-founder-name">Meera Joshi, Founder</div>
+                  </div>
+                </div>
+              </div>
+              <div class="s-tagline">
+                Ayurvedic skincare brand from Jaipur scaling pan-India through
+                D2C with ₹1.2 Cr ARR.
+              </div>
+              <div class="s-footer">
+                <div class="s-city">📍 Jaipur, Rajasthan</div>
+                <div>
+                  <div class="s-ask-lbl">Seeking</div>
+                  <div class="s-ask-val">₹75 Lakhs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: KhetFarm -->
+          <div class="s-card sr" style="transition-delay: 0.07s">
+            <div class="s-card-img">
+              <img
+                src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=700&q=80&auto=format&fit=crop"
+                alt="Agri SaaS startup"
+              />
+              <div class="s-card-img-overlay"></div>
+              <span
+                class="tag tag-green"
+                style="position: absolute; top: 12px; right: 12px; z-index: 2"
+                >SaaS</span
+              >
+            </div>
+            <div class="s-card-body">
+              <div class="s-card-top">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <div class="s-founder-av">
+                    <img
+                      src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=56&h=56&q=80&auto=format&fit=crop&crop=face"
+                      alt="founder"
+                    />
+                  </div>
+                  <div>
+                    <div class="s-name">KhetFarm</div>
+                    <div class="s-founder-name">Rajiv Kumar, Founder</div>
+                  </div>
+                </div>
+              </div>
+              <div class="s-tagline">
+                B2B agri-SaaS connecting small farmers to commodity buyers —
+                800+ farmers onboarded in Bihar.
+              </div>
+              <div class="s-footer">
+                <div class="s-city">📍 Patna, Bihar</div>
+                <div>
+                  <div class="s-ask-lbl">Seeking</div>
+                  <div class="s-ask-val">₹50 Lakhs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: BharatVasna -->
+          <div class="s-card sr" style="transition-delay: 0.14s">
+            <div class="s-card-img">
+              <img
+                src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700&q=80&auto=format&fit=crop"
+                alt="Handloom textile startup"
+              />
+              <div class="s-card-img-overlay"></div>
+              <span
+                class="tag tag-gold"
+                style="position: absolute; top: 12px; right: 12px; z-index: 2"
+                >MSME</span
+              >
+            </div>
+            <div class="s-card-body">
+              <div class="s-card-top">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <div class="s-founder-av">
+                    <img
+                      src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=56&h=56&q=80&auto=format&fit=crop&crop=face"
+                      alt="founder"
+                    />
+                  </div>
+                  <div>
+                    <div class="s-name">BharatVasna</div>
+                    <div class="s-founder-name">Sunita Rao, Founder</div>
+                  </div>
+                </div>
+              </div>
+              <div class="s-tagline">
+                Handloom textile MSME from Varanasi digitising traditional
+                weaves for global markets.
+              </div>
+              <div class="s-footer">
+                <div class="s-city">📍 Varanasi, UP</div>
+                <div>
+                  <div class="s-ask-lbl">Seeking</div>
+                  <div class="s-ask-val">₹40 Lakhs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: GigXpress -->
+          <div class="s-card sr" style="transition-delay: 0.21s">
+            <div class="s-card-img">
+              <img
+                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80&auto=format&fit=crop"
+                alt="Tech startup team"
+              />
+              <div class="s-card-img-overlay"></div>
+              <span
+                class="tag tag-blue"
+                style="position: absolute; top: 12px; right: 12px; z-index: 2"
+                >Tech</span
+              >
+            </div>
+            <div class="s-card-body">
+              <div class="s-card-top">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <div class="s-founder-av">
+                    <img
+                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=56&h=56&q=80&auto=format&fit=crop&crop=face"
+                      alt="founder"
+                    />
+                  </div>
+                  <div>
+                    <div class="s-name">GigXpress</div>
+                    <div class="s-founder-name">Ankit Sharma, Founder</div>
+                  </div>
+                </div>
+              </div>
+              <div class="s-tagline">
+                Last-mile gig economy platform for non-metro cities — 2,000+
+                active gig workers across 5 states.
+              </div>
+              <div class="s-footer">
+                <div class="s-city">📍 Indore, MP</div>
+                <div>
+                  <div class="s-ask-lbl">Seeking</div>
+                  <div class="s-ask-val">₹1.5 Cr</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5: NutriFirst -->
+          <div class="s-card sr" style="transition-delay: 0.28s">
+            <div class="s-card-img">
+              <img
+                src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=700&q=80&auto=format&fit=crop"
+                alt="Health startup"
+              />
+              <div class="s-card-img-overlay"></div>
+              <span
+                class="tag"
+                style="
+                  background: #f3eeff;
+                  color: #7c3aed;
+                  position: absolute;
+                  top: 12px;
+                  right: 12px;
+                  z-index: 2;
+                  font-family: Outfit, sans-serif;
+                  font-size: 0.7rem;
+                  font-weight: 700;
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  padding: 0.28rem 0.75rem;
+                  border-radius: 100px;
+                "
+                >Health</span
+              >
+            </div>
+            <div class="s-card-body">
+              <div class="s-card-top">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <div class="s-founder-av">
+                    <img
+                      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=56&h=56&q=80&auto=format&fit=crop&crop=face"
+                      alt="founder"
+                    />
+                  </div>
+                  <div>
+                    <div class="s-name">NutriFirst</div>
+                    <div class="s-founder-name">Prachi Shah, Founder</div>
+                  </div>
+                </div>
+              </div>
+              <div class="s-tagline">
+                Affordable nutraceuticals for Tier-2 India — subscription model
+                with 3,500 active subscribers.
+              </div>
+              <div class="s-footer">
+                <div class="s-city">📍 Surat, Gujarat</div>
+                <div>
+                  <div class="s-ask-lbl">Seeking</div>
+                  <div class="s-ask-val">₹60 Lakhs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6: IronMake -->
+          <div class="s-card sr" style="transition-delay: 0.35s">
+            <div class="s-card-img">
+              <img
+                src="https://images.unsplash.com/photo-1647427060118-4911c9821b82?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWFudWZhY3R1cmluZyUyMHBsYW50fGVufDB8fDB8fHww"
+                alt="Manufacturing startup"
+              />
+              <div class="s-card-img-overlay"></div>
+              <span
+                class="tag"
+                style="
+                  background: #e0f2fe;
+                  color: #0369a1;
+                  position: absolute;
+                  top: 12px;
+                  right: 12px;
+                  z-index: 2;
+                  font-family: Outfit, sans-serif;
+                  font-size: 0.7rem;
+                  font-weight: 700;
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  padding: 0.28rem 0.75rem;
+                  border-radius: 100px;
+                "
+                >Mfg</span
+              >
+            </div>
+            <div class="s-card-body">
+              <div class="s-card-top">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <div class="s-founder-av">
+                    <img
+                      src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=56&h=56&q=80&auto=format&fit=crop&crop=face"
+                      alt="founder"
+                    />
+                  </div>
+                  <div>
+                    <div class="s-name">IronMake</div>
+                    <div class="s-founder-name">Gurpreet Singh, Founder</div>
+                  </div>
+                </div>
+              </div>
+              <div class="s-tagline">
+                Precision parts manufacturer in Ludhiana supplying to EV and
+                auto OEMs with new CNC capacity.
+              </div>
+              <div class="s-footer">
+                <div class="s-city">📍 Ludhiana, Punjab</div>
+                <div>
+                  <div class="s-ask-lbl">Seeking</div>
+                  <div class="s-ask-val">₹2 Cr</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ KAROSTARTUP ═══ -->
+    <section class="section" id="karostartup">
+      <div class="container">
+        <div class="ks-grid sr">
+          <!-- Image collage -->
+          <div class="ks-img-collage sr left">
+            <div class="ks-img-a">
+              <img
+                src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&q=80&auto=format&fit=crop"
+                alt="Startup community event"
+              />
+            </div>
+            <div class="ks-img-b">
+              <img
+                src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=500&q=80&auto=format&fit=crop"
+                alt="Conference stage"
+              />
+            </div>
+          </div>
+          <!-- Text -->
+          <div class="sr right">
+            <div class="eyebrow">Powered by KaroStartup</div>
+            <h2 class="sec-title">
+              India's Largest Startup
+              <span class="blue">Storytelling</span> Platform.
+            </h2>
+            <p class="sec-body">
+              For 5 years, KaroStartup has been documenting the journeys of
+              India's boldest founders — sharing thousands of stories that
+              inspire entrepreneurs across the country.
+            </p>
+            <p class="sec-body" style="margin-top: 0.6rem">
+              Now with Karo Pitch, we're turning those stories into real funding
+              opportunities — connecting the most compelling founders with
+              capital.
+            </p>
+            <div class="ks-nums">
+              <div class="ks-num-card">
+                <div class="ks-num">5+</div>
+                <div class="ks-num-lbl">Years of storytelling</div>
+              </div>
+              <div class="ks-num-card accent">
+                <div class="ks-num">10K+</div>
+                <div class="ks-num-lbl">Stories published</div>
+              </div>
+              <div class="ks-num-card accent">
+                <div class="ks-num">1L+</div>
+                <div class="ks-num-lbl">Founder community</div>
+              </div>
+              <div class="ks-num-card">
+                <div class="ks-num">28</div>
+                <div class="ks-num-lbl">States reached</div>
+              </div>
+            </div>
+            <div class="ks-socials">
+              <a
+                href="https://www.instagram.com/karo_startup_/"
+                target="_blank"
+                class="ks-social"
+                >📸 Instagram</a
+              >
+              <a
+                href="https://www.linkedin.com/company/karo-startup/"
+                target="_blank"
+                class="ks-social"
+                >💼 LinkedIn</a
+              >
+              <a
+                href="https://www.youtube.com/@karostartup/"
+                target="_blank"
+                class="ks-social"
+                >▶️ YouTube</a
+              >
+              <a
+                href="https://karostartup.com"
+                target="_blank"
+                class="ks-social"
+                >🌐 Website</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="cta-section" id="cta">
+      <div class="container cta-inner sr">
+        <div class="eyebrow cta-eyebrow" style="justify-content: center">
+          Apply Today
+        </div>
+        <h2 class="cta-title">Ready to Pitch Your Startup?</h2>
+        <p class="cta-sub">
+          Your business deserves to be in front of the right investors.
+          Applications for Season 1 are open — don't miss your window.
+        </p>
+        <div class="cta-btns">
+          <a
+            href="mailto:business@karostartup.com"
+            class="btn btn-accent btn-xl"
+            >Apply Now →</a
+          >
+          <a
+            href="tel:9315194393"
+            class="btn btn-xl"
+            style="
+              background: rgba(255, 255, 255, 0.08);
+              color: #fff;
+              border: 1.5px solid rgba(255, 255, 255, 0.15);
+            "
+            >Partner With Us</a
+          >
+        </div>
+        <p class="cta-contact">
+          Questions? Write to
+          <a href="mailto:business@karostartup.com">business@karostartup.com</a>
+          or WhatsApp <a href="tel:9315194393">9315194393</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer>
+      <div class="footer-inner">
+        <div class="logo logo-white" style="color: #fff">
+          <div class="logo-mark">
+            <svg
+              viewBox="0 0 24 24"
+              style="width: 16px; height: 16px; fill: #fff"
+            >
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </div>
+          Karo<span>Pitch</span>
+        </div>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+          <a href="https://karostartup.com" target="_blank">KaroStartup.com</a>
+          <a href="mailto:business@karostartup.com">Contact</a>
+        </div>
+        <div class="footer-copy">© 2025 KaroStartup. All rights reserved.</div>
+      </div>
+    </footer>
+
+    <script>
+      // Scroll Reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      document.querySelectorAll(".sr").forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
